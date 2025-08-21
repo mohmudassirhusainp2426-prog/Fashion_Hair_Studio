@@ -1,0 +1,305 @@
+import React, { useEffect } from "react";
+
+export default function FashionHairStudioSite() {
+  useEffect(() => {
+    const onClick = (e) => {
+      const target = e.target;
+      if (target.matches('a[href^="#"]')) {
+        e.preventDefault();
+        const id = target.getAttribute("href");
+        const el = document.querySelector(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  return (
+    <div className="font-sans text-gray-900 bg-white">
+      {/* Header / Nav */}
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-gray-200 border flex items-center justify-center text-xs font-semibold uppercase tracking-wide">
+              Logo
+            </div>
+            <div className="text-lg sm:text-xl font-bold">Fashion Hair Studio</div>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#home" className="hover:text-gray-700">Home</a>
+            <a href="#services" className="hover:text-gray-700">Services</a>
+            <a href="#about" className="hover:text-gray-700">About Us</a>
+            <a href="#gallery" className="hover:text-gray-700">Gallery</a>
+            <a href="#contact" className="hover:text-gray-700">Contact</a>
+          </nav>
+          <a href="#contact" className="hidden sm:inline-flex items-center px-4 py-2 rounded-2xl border bg-gray-900 text-white text-sm shadow hover:shadow-md">
+            Book Appointment
+          </a>
+        </div>
+      </header>
+
+      {/* Hero / Homepage */}
+      <section id="home" className="relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <p className="text-xs tracking-widest uppercase text-gray-500 mb-2">Lavale Phate, Pirangut, Pune</p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+              Where Style Meets Precision
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-gray-700 leading-relaxed">
+              Welcome to <span className="font-semibold">Fashion Hair Studio</span> — a modern barber shop delivering refined grooming with a professional touch. We combine contemporary techniques with traditional care to ensure a polished experience from arrival to finish.
+            </p>
+            {/* Owner highlight */}
+            <div className="mt-8 p-5 rounded-2xl border bg-gray-50">
+              <div className="flex items-start gap-4">
+                <div className="w-20 h-20 rounded-xl bg-gray-200 border flex items-center justify-center text-[10px] uppercase tracking-wide">
+                  Owner Image
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold">Arun Kumar</h3>
+                  <p className="text-sm text-gray-700">
+                    Proprietor & Master Barber. Arun Kumar brings years of hands-on expertise in precision haircuts, beard design, and luxury shaves. His commitment to quality and client service defines the studio’s standards.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Hero Image Placeholder */}
+          <div className="rounded-3xl border bg-gray-100 aspect-[16/11] w-full shadow-sm flex items-center justify-center text-sm text-gray-500">
+            Hero Image Placeholder (Shop Interior / Team at Work)
+          </div>
+        </div>
+      </section>
+
+      {/* Services Page */}
+      <section id="services" className="border-t bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="flex items-end justify-between gap-6 mb-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold">Our Modern Grooming Services</h2>
+              <p className="text-gray-600 mt-2 text-sm">
+                Professional services with clear outcomes and transparent pricing. Image spaces are provided for your uploads.
+              </p>
+            </div>
+            <a href="#contact" className="hidden md:inline-flex px-4 py-2 rounded-2xl border bg-gray-900 text-white text-sm shadow hover:shadow-md">Enquire Now</a>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                title: "Precision Haircuts",
+                desc:
+                  "Tailored cuts to suit your individuality and style, with finishing and basic styling.",
+              },
+              {
+                title: "Beard Styling & Trimming",
+                desc:
+                  "Sharp lines, sculpted shapes, and conditioning for a well‑defined look.",
+              },
+              {
+                title: "Classic & Modern Shaves",
+                desc:
+                  "Hot towel prep and luxury techniques for a close, comfortable shave.",
+              },
+              {
+                title: "Hair Coloring & Highlights",
+                desc:
+                  "Professional coloring, grey coverage, and modern highlights for statement looks.",
+              },
+              {
+                title: "Hair Treatments & Styling",
+                desc:
+                  "Strengthening, anti‑frizz, and nourishing treatments with expert blow‑dry styling.",
+              },
+              {
+                title: "Kids & Student Grooming",
+                desc:
+                  "Age‑appropriate haircuts and tidy‑ups with a calm, careful approach.",
+              },
+            ].map((s, i) => (
+              <article key={i} className="rounded-2xl border p-5 hover:shadow-sm transition-shadow">
+                <div className="mb-4 rounded-xl border bg-gray-100 aspect-[16/10] w-full flex items-center justify-center text-xs text-gray-500">
+                  Image Placeholder — {s.title}
+                </div>
+                <h3 className="text-lg font-semibold">{s.title}</h3>
+                <p className="text-sm text-gray-700 mt-1">{s.desc}</p>
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-xs text-gray-500">Add price here</span>
+                  <a href="#contact" className="text-sm underline">Enquire</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Us Page */}
+      <section id="about" className="border-t bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <h2 className="text-2xl sm:text-3xl font-bold">About Us</h2>
+          <div className="mt-8 grid md:grid-cols-2 gap-8 items-start">
+            <div className="space-y-4 text-gray-800 leading-relaxed">
+              <p>
+                Established in Pirangut, <span className="font-semibold">Fashion Hair Studio</span> was founded with a clear mission: to elevate everyday grooming through precision, hygiene, and hospitality. We value punctuality, professionalism, and consistent results.
+              </p>
+              <p>
+                Our studio blends modern tools with time‑tested techniques. Each service is performed with attention to detail, ensuring comfort and a refined finish.
+              </p>
+              <p>
+                <span className="font-semibold">Arun Kumar</span> brings extensive experience across classic and contemporary styles. His philosophy is simple: every client deserves a look that inspires confidence.
+              </p>
+              <div className="p-5 rounded-2xl border bg-white">
+                <h3 className="font-semibold mb-2">A Message from the Owner</h3>
+                <p className="text-sm text-gray-700">
+                  “At Fashion Hair Studio, we craft more than haircuts—we craft experiences. Your time is respected, your preferences are heard, and your style is delivered with precision.”
+                  <br />
+                  <span className="block mt-3 font-medium">— Arun Kumar</span>
+                </p>
+              </div>
+            </div>
+            <div className="rounded-3xl border bg-white p-4">
+              <div className="rounded-2xl border bg-gray-100 aspect-[4/3] w-full flex items-center justify-center text-sm text-gray-500">
+                Team / Owner Portrait Placeholder
+              </div>
+              <div className="grid grid-cols-2 gap-4 mt-4">
+                <div className="rounded-xl border bg-gray-100 aspect-square w-full flex items-center justify-center text-[11px] text-gray-500">
+                  Certificate / Award Placeholder
+                </div>
+                <div className="rounded-xl border bg-gray-100 aspect-square w-full flex items-center justify-center text-[11px] text-gray-500">
+                  Shop Exterior Placeholder
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Page */}
+      <section id="gallery" className="border-t bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <h2 className="text-2xl sm:text-3xl font-bold">Gallery</h2>
+          <p className="text-sm text-gray-600 mt-2">Upload images showcasing the shop interior, staff at work, transformations, and happy clients.</p>
+
+          {/* Masonry‑like simple grid */}
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="rounded-xl border bg-gray-100 aspect-[4/3] w-full flex items-center justify-center text-xs text-gray-500">
+                Image Placeholder #{i + 1}
+              </div>
+            ))}
+          </div>
+
+          {/* Testimonials */}
+          <div className="mt-12">
+            <h3 className="text-xl font-semibold">Testimonials</h3>
+            <div className="mt-4 grid md:grid-cols-3 gap-6">
+              {["The best haircut I have experienced in Pune. Professional and precise.", "Immaculate beard work and courteous service.", "Clean studio, punctual, and great results."].map((quote, i) => (
+                <blockquote key={i} className="rounded-2xl border p-5 bg-gray-50 text-sm text-gray-700">
+                  <p>“{quote}”</p>
+                  <footer className="mt-3 text-xs text-gray-500">— Customer Name</footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Page */}
+      <section id="contact" className="border-t bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <h2 className="text-2xl sm:text-3xl font-bold">Contact</h2>
+          <div className="mt-8 grid lg:grid-cols-2 gap-10">
+            {/* Contact Info */}
+            <div className="space-y-4 text-gray-800">
+              <div className="rounded-2xl border p-5 bg-white">
+                <h3 className="font-semibold mb-3">Address</h3>
+                <p className="text-sm">Fashion Hair Studio<br/>Lavale Phate, Pirangut, Pune</p>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl border p-5 bg-white">
+                  <h3 className="font-semibold mb-2">Phone</h3>
+                  <p className="text-sm">+91‑XXXXXXXXXX</p>
+                </div>
+                <div className="rounded-2xl border p-5 bg-white">
+                  <h3 className="font-semibold mb-2">Email</h3>
+                  <p className="text-sm">info@fashionhairstudio.in</p>
+                </div>
+              </div>
+              <div className="rounded-2xl border p-5 bg-white">
+                <h3 className="font-semibold mb-2">Business Hours</h3>
+                <ul className="text-sm text-gray-700 leading-7">
+                  <li>Monday – Sunday: 9:00 AM – 9:00 PM</li>
+                </ul>
+              </div>
+              <div className="rounded-2xl border p-5 bg-white">
+                <h3 className="font-semibold mb-2">Map</h3>
+                <div className="rounded-xl border bg-gray-100 aspect-[16/9] w-full flex items-center justify-center text-sm text-gray-500">
+                  Google Map Embed Placeholder
+                </div>
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <form
+              className="rounded-2xl border p-6 bg-white shadow-sm"
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Thank you! Your enquiry has been recorded (demo).");
+              }}
+            >
+              <h3 className="text-lg font-semibold mb-4">Send an Enquiry</h3>
+              <div className="grid grid-cols-1 gap-4">
+                <div>
+                  <label className="block text-sm font-medium mb-1">Full Name</label>
+                  <input type="text" required placeholder="Enter your name" className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300" />
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Email</label>
+                    <input type="email" required placeholder="you@example.com" className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Phone</label>
+                    <input type="tel" required placeholder="+91‑XXXXXXXXXX" className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1">Service Interested In</label>
+                  <select className="w-full rounded-xl border px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-gray-300">
+                    <option>Precision Haircuts</option>
+                    <option>Beard Styling & Trimming</option>
+                    <option>Classic & Modern Shaves</option>
+                    <option>Hair Coloring & Highlights</option>
+                    <option>Hair Treatments & Styling</option>
+                    <option>Kids & Student Grooming</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1">Message</label>
+                  <textarea rows={5} placeholder="Write your message" className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-300"></textarea>
+                </div>
+                <button type="submit" className="mt-2 inline-flex items-center justify-center px-4 py-2 rounded-2xl border bg-gray-900 text-white text-sm shadow hover:shadow-md">
+                  Submit Enquiry
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-sm text-gray-600 grid md:grid-cols-2 gap-4">
+          <p>
+            © {new Date().getFullYear()} Fashion Hair Studio. All rights reserved.
+          </p>
+          <p className="md:text-right">
+            Owned & Operated by <span className="font-medium">Arun Kumar</span>
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
